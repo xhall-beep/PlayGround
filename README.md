@@ -1,5 +1,24 @@
 # PlayGround
 
+## Agentic orchestrator scaffold
+
+A real multi-agent pipeline — planner → executor → verifier → router — with a safe tool registry, retry/abort routing, and a scripted-LLM evaluation harness that runs without an API key.
+
+```bash
+python3 -m unittest discover -s tests
+python3 orchestrator_demo.py
+```
+
+The demo uses `mistral-small-latest` via the official SDK; set `MISTRAL_API_KEY` first (generate one at [console.mistral.ai](https://console.mistral.ai/api-keys)). `prompts/agentic-operator.md` contains a production-grade system prompt for autonomous coding/ops agents.
+
+Layout:
+
+- `orchestrator/llm.py` — `MistralLLM` (live) and `FakeLLM` (scripted, for tests)
+- `orchestrator/tools.py` — tool registry with a sandboxed arithmetic evaluator
+- `orchestrator/agents.py` — planner, executor, verifier, router prompts and logic
+- `orchestrator/orchestrator.py` — the run loop and `RunReport`
+- `tests/test_orchestrator.py` — 15 tests covering the happy path, retries, aborts, and malformed LLM output
+
 <!-- omgithub:readme:start -->
 ## 🚀 Build, play, and remix with OMGithub
 
