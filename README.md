@@ -1,5 +1,17 @@
 # PlayGround
 
+## Mistral chat completion example
+
+Minimal runnable chat completion using the official Python SDK and `mistral-small-latest`.
+
+```bash
+pip install --upgrade mistralai
+export MISTRAL_API_KEY='your-api-key'
+python3 main.py
+```
+
+Generate the API key in [Mistral Studio](https://console.mistral.ai) under **API Keys** → **Create new key** (the key is shown only once; activate a plan, including the free tier, to use it). Docs: [Chat completions](https://docs.mistral.ai/inference/conversations/chat-completion).
+
 <!-- omgithub:readme:start -->
 ## 🚀 Build, play, and remix with OMGithub
 
